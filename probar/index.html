@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; font-src 'self'; style-src 'self'; script-src 'self'; connect-src https://docs.google.com; form-action https://docs.google.com; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#26060e">
+<title>Prueba Cuestor antes que nadie</title>
+<meta name="description" content="Regístrate para probar Cuestor, la app para Android que te muestra en qué se va tu plata.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_CO">
+<meta property="og:site_name" content="Kavira Studio">
+<meta property="og:title" content="Prueba Cuestor antes que nadie">
+<meta property="og:description" content="La app para Android que te muestra en qué se va tu plata. Regístrate gratis.">
+<meta property="og:url" content="https://kavirastudio.github.io/cuestor-privacidad/probar/">
+<meta property="og:image" content="https://kavirastudio.github.io/cuestor-privacidad/probar/vista.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Un anillo de mosaico de colores con la moneda dorada de Cuestor en el centro">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icono.png">
+<link rel="preload" href="marcellus.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<div class="lienzo" aria-hidden="true"><div class="fondo" id="fondo"><img src="moneda.webp" alt="" width="288" height="288"></div></div>
+<main>
+  <header>
+    <p class="marca">Cuestor</p>
+    <h1>Prueba Cuestor antes que nadie</h1>
+    <p class="intro">Una app para Android que te muestra en qué se va tu plata y te ayuda a salir de deudas. Descargarla es gratis y tus cuentas se quedan en tu celular.</p>
+  </header>
+
+  <section class="tarjeta" aria-label="Registro">
+    <form id="registro" method="post" action="https://docs.google.com/forms/d/e/1FAIpQLSdUe4oGE103h7LfxWE02tduhgMT0KxfUGy7m393aTwXEbZkKw/formResponse">
+      <div class="avance" id="avance" aria-hidden="true"></div>
+
+      <div class="campo">
+        <label for="nombre">¿Cómo te llamas?</label>
+        <input id="nombre" name="entry.189712516" type="text" autocomplete="name" autocapitalize="words" enterkeyhint="next" maxlength="80" required aria-describedby="nombre-e">
+        <p class="error" id="nombre-e" role="alert"></p>
+      </div>
+
+      <div class="campo">
+        <label for="correo">Tu correo de Gmail</label>
+        <input id="correo" name="entry.1117113773" type="email" inputmode="email" autocomplete="email" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="done" maxlength="120" placeholder="nombre@gmail.com" required aria-describedby="correo-a correo-e">
+        <p class="ayuda" id="correo-a">El mismo con el que descargas apps en la Play Store. Si es otro, Cuestor no te va a aparecer.</p>
+        <p class="error" id="correo-e" role="alert"></p>
+        <p class="sugiere" id="sugiere" role="status" hidden></p>
+      </div>
+
+      <div class="campo casilla">
+        <input id="android" name="entry.2140206219" type="checkbox" value="Sí, cuenta conmigo" required aria-describedby="android-a android-e">
+        <label for="android">Tengo celular Android y puedo dejar la app instalada 14 días.</label>
+        <p class="ayuda" id="android-a">Por ahora no funciona en iPhone.</p>
+        <p class="error" id="android-e" role="alert"></p>
+      </div>
+
+      <div class="campo casilla">
+        <input id="permiso" name="entry.786387236" type="checkbox" value="Sí, autorizo" required aria-describedby="permiso-a permiso-e">
+        <label for="permiso">Autorizo a Kavira Studio a guardar mi nombre y mi correo para darme acceso a la prueba y escribirme sobre ella.</label>
+        <p class="ayuda" id="permiso-a">No los vendemos ni los usamos para publicidad. Se guardan en Formularios de Google. Para borrarlos, escribe a <a href="mailto:kavirastudio.soporte@gmail.com">kavirastudio.soporte@gmail.com</a>.</p>
+        <p class="error" id="permiso-e" role="alert"></p>
+      </div>
+
+      <p class="trampa" aria-hidden="true"><label>No llenes esto <input id="web" type="text" tabindex="-1" autocomplete="off"></label></p>
+
+      <button type="submit" id="enviar">Quiero probarla</button>
+      <p class="fallo" id="fallo" role="alert" hidden>No pudimos enviar tu registro. Revisa tu internet y toca el botón otra vez, o <a href="https://docs.google.com/forms/d/e/1FAIpQLSdUe4oGE103h7LfxWE02tduhgMT0KxfUGy7m393aTwXEbZkKw/viewform">regístrate en este formulario</a>.</p>
+    </form>
+
+    <div class="listo" id="listo" tabindex="-1" hidden>
+      <div class="aro" id="aro" aria-hidden="true"><img src="moneda.webp" alt="" width="144" height="144"></div>
+      <h2 id="listo-t">¡Listo!</h2>
+      <p>Ya estás en la lista. Cuando abra la prueba te escribimos a <b id="listo-c"></b> con el link para instalar Cuestor. Si no lo ves, mira en Spam.</p>
+      <button type="button" id="invitar">Invitar a alguien más</button>
+      <button type="button" class="suave" id="otra">Registrar a otra persona</button>
+      <p class="copiado" id="copiado" role="status"></p>
+    </div>
+  </section>
+
+  <section class="despues">
+    <h2>Qué pasa después</h2>
+    <ol>
+      <li>Te llega un correo de Kavira Studio con el link de Google Play.</li>
+      <li>La instalas con ese mismo correo.</li>
+      <li>La dejas 14 días en tu celular y la usas como quieras. Si algo falla, nos escribes.</li>
+    </ol>
+    <p>Google pide esos 14 días de prueba antes de dejar que una app nueva salga para todo el mundo.</p>
+  </section>
+
+  <footer>
+    <p>Kavira Studio, Colombia</p>
+    <p><a href="../">Política de privacidad de la app</a></p>
+  </footer>
+</main>
+<script src="registro.js"></script>
+</body>
+</html>
