@@ -44,6 +44,10 @@ h1{font-size:clamp(36px,11vw,54px);line-height:1.06;letter-spacing:-.005em;margi
 .error{color:var(--neg);}
 .error:empty{display:none;}
 .sugiere{color:var(--oro);}
+/* ayuda, error y sugerencia comparten el mismo espacio: así el formulario no se mueve al tocar la casilla de abajo */
+.nota{display:grid;margin-top:8px;}
+.nota>*{grid-area:1/1;margin:0;}
+.nota:has(.error:not(:empty)) .ayuda,.nota:has(.sugiere:not(:empty)) .ayuda{visibility:hidden;}
 .sugiere button{all:unset;cursor:pointer;color:var(--oro);text-decoration:underline;text-underline-offset:3px;padding:8px 0;}
 .sugiere button:focus-visible{outline:3px solid var(--oro);outline-offset:3px;border-radius:4px;}
 

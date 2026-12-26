@@ -74,19 +74,20 @@
   }
   function sugerencia() {
     const c = correo(), s = casiGmail(c), caja = $("sugiere"), valido = !falta.correo();
-    caja.replaceChildren(); caja.hidden = true;
+    caja.replaceChildren();
+    if ($("correo-e").textContent) return;
     if (s) {
       const b = document.createElement("button"); b.type = "button"; b.textContent = "Sí, corregir";
       b.addEventListener("click", () => { $("correo").value = s; marca("correo", ""); sugerencia(); avance("correo", true); });
-      caja.append("¿Quisiste escribir " + s + "? ", b); caja.hidden = false;
+      caja.append("¿Quisiste escribir " + s + "? ", b);
     } else if (valido && !/@(gmail|googlemail)\.com$/.test(c)) {
-      caja.append("Ese correo no es de Gmail. Déjalo solo si con él entras a la Play Store."); caja.hidden = false;
+      caja.append("Ese correo no es de Gmail. Déjalo solo si con él entras a la Play Store.");
     }
   }
   form.noValidate = true;
   campos.forEach(id => {
     const el = $(id), texto = el.type !== "checkbox";
-    el.addEventListener("input", () => { const f = falta[id](); avance(id, !f); if (!f) marca(id, ""); if (id === "correo" && !$("sugiere").hidden) sugerencia(); });
+    el.addEventListener("input", () => { const f = falta[id](); avance(id, !f); if (!f) marca(id, ""); if (id === "correo" && $("sugiere").textContent) sugerencia(); });
     if (texto) el.addEventListener("blur", () => { if (el.value.trim()) { marca(id, falta[id]()); if (id === "correo") sugerencia(); } });
   });
   // El navegador puede dejar los campos llenos al volver atrás
@@ -99,6 +100,7 @@
     if (enviando) return;
     let primero = null;
     campos.forEach(id => { const f = falta[id](); marca(id, f); if (f && !primero) primero = $(id); });
+    sugerencia();
     if (primero) { primero.focus(); return; }
     if ($("web").value) return listo();                       // lo llenó un robot: no se envía
     enviando = true; $("fallo").hidden = true;
@@ -127,7 +129,7 @@
     document.querySelector(".tarjeta").scrollIntoView({ behavior: quieto ? "auto" : "smooth", block: "start" });
   }
   $("otra").addEventListener("click", () => {
-    form.reset(); campos.forEach(id => { marca(id, ""); avance(id, false); }); $("sugiere").hidden = true;
+    form.reset(); campos.forEach(id => { marca(id, ""); avance(id, false); }); $("sugiere").replaceChildren();
     $("listo").hidden = true; form.hidden = false; $("nombre").focus();
   });
   $("invitar").addEventListener("click", async () => {
