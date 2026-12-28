@@ -4,16 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cuestor · Política de privacidad</title>
+<link rel="icon" href="probar/icono.png?v=2">
 <style>
   :root{--bg:#1c0408;--card:#2a0810;--ivory:#ecdcbd;--muted:#c9b99a;--gold:#c9a36a;--line:rgba(236,220,189,.18);}
   *{box-sizing:border-box;}
   body{margin:0;background:var(--bg);color:var(--ivory);font:17px/1.6 Georgia,"Times New Roman",serif;}
   main{max-width:720px;margin:0 auto;padding:40px 22px 60px;}
-  .marca{font-variant:small-caps;letter-spacing:.2em;color:var(--gold);font-size:14px;margin:0 0 6px;}
+  .marca{display:flex;align-items:center;gap:12px;color:var(--gold);font-size:18px;line-height:1.25;margin:0 0 18px;}
+  .marca img{width:48px;height:48px;flex:none;}
   h1{font-size:30px;line-height:1.2;margin:0 0 6px;font-weight:700;}
   .fecha{color:var(--muted);font-size:15px;margin:0 0 28px;}
   h2{font-size:19px;color:var(--gold);margin:28px 0 6px;}
   p,li{margin:0 0 10px;}
+  article{scroll-margin-top:400px;}
   ul{padding-left:20px;margin:0 0 10px;}
   .caja{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:0 0 8px;}
   footer{margin-top:36px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:14px;}
@@ -25,7 +28,7 @@
 </head>
 <body>
 <main>
-  <p class="marca">Cuestor: gastos y deudas</p>
+  <p class="marca"><img src="probar/moneda.webp?v=2" alt="" width="48" height="48"><span id="marca">Cuestor: gastos y deudas</span></p>
   <div class="idiomas" role="group" aria-label="Idioma / Language"><button type="button" data-l="es" aria-pressed="true">Español</button><button type="button" data-l="en" aria-pressed="false">English</button><button type="button" data-l="pt" aria-pressed="false">Português</button></div>
 <article lang="es" id="es">
   <h1>Política de privacidad</h1>
@@ -150,8 +153,8 @@
 </main>
 <script>
 (function(){
-  var ls=["es","en","pt"];
-  function ver(l){ls.forEach(function(k){document.getElementById(k).hidden=k!==l;document.querySelector('[data-l="'+k+'"]').setAttribute("aria-pressed",String(k===l));});document.documentElement.lang=l;}
+  var ls=["es","en","pt"],nombre={es:"Cuestor: gastos y deudas",en:"Cuestor: Budget & Debt Payoff",pt:"Cuestor: gastos e dívidas"};
+  function ver(l){ls.forEach(function(k){document.getElementById(k).hidden=k!==l;document.querySelector('[data-l="'+k+'"]').setAttribute("aria-pressed",String(k===l));});document.documentElement.lang=l;document.getElementById("marca").textContent=nombre[l];}
   document.querySelectorAll("[data-l]").forEach(function(b){b.addEventListener("click",function(){ver(b.dataset.l);});});
   var n=(navigator.language||"es").slice(0,2).toLowerCase(),h=location.hash.slice(1);
   ver(ls.indexOf(h)>=0?h:ls.indexOf(n)>=0?n:"en");
