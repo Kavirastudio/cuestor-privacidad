@@ -1,4 +1,4 @@
-/* Registro para probar Cuestor. Usa los mismos colores, letras y teselas de la app (diseño Mosaico). */
+/* Registro para probar Tesorela. Usa los mismos colores, letras y teselas de la app (diseño Mosaico). */
 @font-face{font-family:Marcellus;font-weight:400;font-display:swap;src:url(marcellus.woff2) format('woff2');}
 @font-face{font-family:Figtree;font-weight:300 900;font-display:swap;src:url(figtree.woff2) format('woff2');}
 :root{
@@ -104,5 +104,3 @@ footer a{display:inline-block;padding:6px 0;}
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important;}
 }
-.marca span{display:block;font-family:Figtree,system-ui,sans-serif;font-size:15px;line-height:1.3;opacity:.8;margin-top:3px;}
-@media (max-width:340px){.marca span{font-size:13px;}}

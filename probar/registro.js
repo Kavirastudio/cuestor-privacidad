@@ -1,5 +1,5 @@
 "use strict";
-/* Registro a la beta cerrada de Cuestor. Lo que la persona escribe va directo al formulario de Google de Kavira Studio; esta página no guarda nada. */
+/* Registro a la beta cerrada de Tesorela. Lo que la persona escribe va directo al formulario de Google de Kavira Studio; esta página no guarda nada. */
 (() => {
   const $ = id => document.getElementById(id);
   const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -134,8 +134,8 @@
   });
   $("invitar").addEventListener("click", async () => {
     const url = location.origin + location.pathname;
-    const texto = "Me uní a la beta cerrada de Cuestor, una app para Android que te muestra en qué se va tu plata. Si tienes Android, únete tú también:";
-    if (navigator.share) { try { await navigator.share({ title: "Beta cerrada de Cuestor", text: texto, url }); } catch { /* cerró el menú */ } return; }
+    const texto = "Me uní a la beta cerrada de Tesorela, una app para Android que te muestra en qué se va tu plata. Si tienes Android, únete tú también:";
+    if (navigator.share) { try { await navigator.share({ title: "Beta cerrada de Tesorela", text: texto, url }); } catch { /* cerró el menú */ } return; }
     try { await navigator.clipboard.writeText(texto + " " + url); $("copiado").textContent = "Mensaje copiado. Pégalo donde quieras."; }
     catch { $("copiado").textContent = url; }
   });
